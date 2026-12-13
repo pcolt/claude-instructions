@@ -12,6 +12,7 @@ It started because I found the replies hard to follow: correct, but long, with t
 - **Ambiguity collapse.** The request can be read in more than one way and the assistant silently picks one. The work may be correct, but for the wrong question. Remedy: state the reading taken and, when the readings lead to different work, ask first.
 - **Underspecification.** Details are missing (scope, format, how far to go) and the assistant fills them with defaults it does not state. Remedy: list the assumptions made, so they can be corrected.
 - **Grounding gap.** The term comes from linguistics (Clark and Brennan, *Grounding in communication*, 1991): people communicate well only on what both know they share. The assistant sees tool output, files and reasoning the reader has not seen, and uses terms and names coined during the work. Remedy: say where each new file or term comes from, use the requester's words, link the code cited, never point back to "as seen above".
+- **Documentation drift.** Documents kept for ongoing work (plans, handoffs, checklists) grow into logs. Every line kept is one more to read and one more that can go stale or contradict the code, so the reader can no longer tell which statement still holds. Another cause of comprehension debt. Remedy: keep only the current state and the next actions, and remove what is done and verified once its record lives in the commits or the code.
 
 ## How they become rules
 
@@ -22,7 +23,7 @@ The "Keep the user's understanding in step with the work" section of [`CLAUDE.md
 - **While reporting**, against the grounding gap: it says where each new file comes from, uses the requester's words, links the code cited, and restates the fact a conclusion rests on instead of pointing "above".
 - **Reply order**, against communication debt: in a terminal or an IDE you land at the end of the reply, so the commands run go first as reference, then the summary, the findings and, last, the questions.
 
-The rest of the file covers explaining shell commands, agreeing on changes before making them, where reasoning goes (in the chat; comments and documents state only what is or what to do) and markdown formatting.
+The rest of the file covers explaining shell commands, agreeing on changes before making them, where reasoning goes (in the chat; comments and documents state only what is or what to do), keeping working documents current against documentation drift (results that still matter are kept, done items are removed, tidying happens at the end of each step) and markdown formatting.
 
 ## How to use it
 

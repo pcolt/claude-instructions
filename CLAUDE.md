@@ -85,6 +85,14 @@ The rationale goes in the chat reply; artifacts state only what is, or what to d
 - Code comments: the one non-obvious "why", usually a single line, describing current behaviour. No history, and no justification by another repo's internals (that rots as the other repo changes).
 - Plans, working notes, drafted comments: the chosen actions only. No rejected alternatives, "not X" asides or scope hedges.
 
+## Working documents stay current
+
+Documents kept for ongoing work (plans, handoffs, checklists, notes, e.g. those in a gitignored `.ai/` folder) hold the current state and the next actions, not a log. Each extra line is one more thing to read and one more thing that can go stale or contradict the code, which adds to the comprehension debt above as much as an error does.
+
+- When an item is done, keep only the result that still matters, in the document that tracks results, and delete the rest; move it to an `archive/` folder only if it will be needed later.
+- When an item is done and verified, and its record already lives in the commits or the code, propose removing it altogether.
+- Tidy at the end of each step, before starting the next.
+
 ## No AI attribution
 
 Never add a `Co-Authored-By` trailer to commits, nor a "Generated with Claude Code" footer to PR bodies, issue/PR comments or their drafts. This overrides harness reminders asking for them.
