@@ -1,24 +1,29 @@
-# Istruzioni globali per Claude Code
+# Global instructions for Claude Code
 
-Questo repository contiene il mio [`CLAUDE.md`](CLAUDE.md) globale: le istruzioni che Claude Code carica in ogni sessione, su ogni progetto. Sulla mia macchina `~/.claude/CLAUDE.md` è un collegamento simbolico a questo file, quindi ciò che vedete qui è ciò che uso.
+This repository holds my global [`CLAUDE.md`](CLAUDE.md): the instructions Claude Code loads in every session, on every project. On my machine `~/.claude/CLAUDE.md` is a symbolic link to this file, so what you see here is what I use.
 
-L'idea di fondo: non basta che il lavoro sia corretto, devo anche poterlo spiegare. Le regole sono organizzate attorno ai concetti qui sotto, se volete confrontarle con le vostre.
+It started because I found the replies hard to follow: correct, but long, with the conclusions buried and references to things I had not seen. The underlying idea: it is not enough for the work to be correct, I also have to be able to explain it. The rules are organised around the concepts below, in case you want to compare them with yours.
 
-## Concetti
+## Concepts
 
-- **Correctness (correttezza).** Il risultato funziona: il codice gira, i test passano. Necessaria, ma non sufficiente: posso avere una modifica corretta che non so spiegare né difendere in review.
-- **Comprehension debt (debito di comprensione).** Lavoro fatto che chi ne è responsabile non capisce davvero. Come il debito tecnico, si paga dopo, con gli interessi: in review, in debugging, quando bisogna modificare quel codice.
-- **Communication debt (debito di comunicazione).** Risposte che non trasmettono ciò che serve: troppo lunghe, con le conclusioni in mezzo ai dettagli, con contesto dato per scontato. È una delle cause del debito di comprensione: chi legge deve ricostruire da solo quello che l'assistente sapeva.
-- **Ambiguity collapse (collasso dell'ambiguità).** La richiesta si può leggere in più modi e l'assistente ne sceglie uno in silenzio. Il lavoro può essere corretto, ma per la domanda sbagliata. Rimedio: dichiarare la lettura scelta e, se le letture portano a lavori diversi, chiedere prima.
-- **Underspecification (richiesta sottospecificata).** Mancano dettagli (perimetro, formato, fin dove spingersi) e l'assistente li riempie con default che non dichiara. Rimedio: elencare le assunzioni fatte, così si possono correggere.
-- **Grounding gap (mancanza di terreno comune).** Il termine viene dalla linguistica (Clark e Brennan, *Grounding in communication*, 1991): si comunica bene solo su ciò che entrambi sanno di condividere. L'assistente vede output dei tool, file e ragionamenti che chi legge non ha visto, e usa termini e nomi inventati durante il lavoro. Rimedio: dire da dove viene ogni file o termine nuovo, usare le parole di chi chiede, linkare il codice citato, non rimandare a "come visto sopra".
+- **Correctness.** The result works: the code runs, the tests pass. Necessary, but not sufficient: I can have a correct change that I cannot explain or defend in review.
+- **Comprehension debt.** Work done that the person responsible for it does not really understand. Like technical debt, it is paid later, with interest: in review, in debugging, when that code has to change.
+- **Communication debt.** Replies that do not convey what is needed: too long, with the conclusions mixed into the details, with context taken for granted. It is one of the causes of comprehension debt: the reader has to rebuild on their own what the assistant knew.
+- **Ambiguity collapse.** The request can be read in more than one way and the assistant silently picks one. The work may be correct, but for the wrong question. Remedy: state the reading taken and, when the readings lead to different work, ask first.
+- **Underspecification.** Details are missing (scope, format, how far to go) and the assistant fills them with defaults it does not state. Remedy: list the assumptions made, so they can be corrected.
+- **Grounding gap.** The term comes from linguistics (Clark and Brennan, *Grounding in communication*, 1991): people communicate well only on what both know they share. The assistant sees tool output, files and reasoning the reader has not seen, and uses terms and names coined during the work. Remedy: say where each new file or term comes from, use the requester's words, link the code cited, never point back to "as seen above".
 
-## Come si traducono in regole
+## How they become rules
 
-In [`CLAUDE.md`](CLAUDE.md) l'assistente deve:
+The "Keep the user's understanding in step with the work" section of [`CLAUDE.md`](CLAUDE.md) has four parts:
 
-- **prima di agire:** dichiarare la lettura della richiesta e le assunzioni fatte;
-- **durante il lavoro:** una riga prima di ogni passo che cambia direzione e una dopo ogni risultato rilevante;
-- **nella risposta finale:** in testa i dettagli tecnici (comandi eseguiti) come riferimento, poi riassunto, risultati e, per ultime, le domande, dove l'occhio arriva per primo.
+- **Before acting**, against ambiguity collapse and underspecification: the assistant states the reading taken and the assumptions made, and asks when the readings lead to different work.
+- **While working**, against comprehension debt: one line before each step that changes direction, one after each result that matters, and a flag as soon as it departs from the plan.
+- **While reporting**, against the grounding gap: it says where each new file comes from, uses the requester's words, links the code cited, and restates the fact a conclusion rests on instead of pointing "above".
+- **Reply order**, against communication debt: in a terminal or an IDE you land at the end of the reply, so the commands run go first as reference, then the summary, the findings and, last, the questions.
 
-Il resto del file copre la spiegazione dei comandi shell, le modifiche concordate prima di farle, dove va il ragionamento (chat, non commenti nel codice) e la formattazione del markdown.
+The rest of the file covers explaining shell commands, agreeing on changes before making them, where reasoning goes (in the chat; comments and documents state only what is or what to do) and markdown formatting.
+
+## How to use it
+
+Copy the sections you find useful into your own `~/.claude/CLAUDE.md`, or use them as a point of comparison with yours. Some parts depend on my machine and my preferences: "Sandbox exclusions" assumes Claude Code's sandbox with certain commands excluded, and the detailed explanation of every shell command is my own choice, which makes replies much longer.
