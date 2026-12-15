@@ -16,14 +16,15 @@ It started because I found the replies hard to follow: correct, but long, with t
 
 ## How they become rules
 
-The "Keep the user's understanding in step with the work" section of [`CLAUDE.md`](CLAUDE.md) has four parts:
+Each concept has a section in [`CLAUDE.md`](CLAUDE.md) that turns it into rules:
 
-- **Before acting**, against ambiguity collapse and underspecification: the assistant states the reading taken and the assumptions made, and asks when the readings lead to different work.
-- **While working**, against comprehension debt: one line before each step that changes direction, one after each result that matters, and a flag as soon as it departs from the plan.
-- **While reporting**, against the grounding gap: it says where each new file comes from, uses the requester's words, links the code cited, and restates the fact a conclusion rests on instead of pointing "above".
-- **Reply order**, against communication debt: in a terminal or an IDE you land at the end of the reply, so the commands run go first as reference, then the summary, the findings and, last, the questions.
+- Ambiguity collapse and underspecification: "Before acting".
+- Comprehension debt: "While working".
+- Grounding gap: "While reporting".
+- Communication debt: "Reply order".
+- Documentation drift: "Working documents stay current".
 
-The rest of the file covers explaining shell commands, agreeing on changes before making them, where reasoning goes (in the chat; comments and documents state only what is or what to do), keeping working documents current against documentation drift (results that still matter are kept, done items are removed, tidying happens at the end of each step) and markdown formatting.
+The other sections cover explaining shell commands, agreeing on changes before making them, where reasoning goes, attribution and markdown formatting.
 
 ## How to use it
 

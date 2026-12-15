@@ -92,6 +92,7 @@ Documents kept for ongoing work (plans, handoffs, checklists, notes, e.g. those 
 - When an item is done, keep only the result that still matters, in the document that tracks results, and delete the rest; move it to an `archive/` folder only if it will be needed later.
 - When an item is done and verified, and its record already lives in the commits or the code, propose removing it altogether.
 - Tidy at the end of each step, before starting the next.
+- When documents come in a set (a handoff and a plan, say), each fact lives in one of them only, and the others refer to it: copies diverge and make every document harder to read.
 
 ## No AI attribution
 
