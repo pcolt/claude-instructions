@@ -25,6 +25,7 @@ Correctness itself is left to each project's tests, CI and review. The remaining
 ## Concepts
 
 - **Correctness.** The result works: the code runs, the tests pass. Necessary, but not sufficient: I can have a correct change that I cannot explain or defend in review.
+- **Technical debt.** Quality work put off to deliver sooner: design shortcuts, missing tests, known security or performance weaknesses, outdated dependencies. Like a loan, it accrues interest: every later change costs more and carries more risk. Ward Cunningham coined the term in 1992. Comprehension and communication debt apply the same mechanism to understanding.
 - **Comprehension debt.** Work done that the person responsible for it does not really understand. Like technical debt, it is paid later, with interest: in review, in debugging, when that code has to change.
 - **Communication debt.** Replies that do not convey what is needed: too long, with the conclusions mixed into the details, with context taken for granted. It is one of the causes of comprehension debt: the reader has to rebuild on their own what the assistant knew.
 - **Ambiguity collapse.** The request can be read in more than one way and the assistant silently picks one. The work may be correct, but for the wrong question.

@@ -1,6 +1,6 @@
 # User-level instructions
 
-This file lives in `~/Repositories/claude-instructions` (private repository `pcolt/claude-instructions`); `~/.claude/CLAUDE.md` is a symlink to it. Edit it at that path, then commit there.
+This file lives in `~/Repositories/claude-instructions` (repository `pcolt/claude-instructions`); `~/.claude/CLAUDE.md` is a symlink to it. Edit it at that path, then commit there.
 
 ## Keep the user's understanding in step with the work
 
