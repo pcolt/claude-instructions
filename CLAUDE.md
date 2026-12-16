@@ -16,13 +16,11 @@ Correctness matters, and so does the user being able to explain what was done an
 - Before each step that changes direction (choosing between approaches, starting a check or side work the user did not ask for, reading a new area, editing), one line: what is about to happen and why, so the user can redirect it. Skip a check whose result would not change what is done next.
 - After each result that matters, one line: what it showed and what it changes for the next step. A result that changes nothing gets no line.
 - A step that departs from the plan or from the user's request is flagged as such when it happens, not only in the final reply.
-- The final reply restates, one line each, the decisions the outcome rests on, without retelling the steps.
 
 ### While reporting: keep a shared ground
 
-- Provenance: the first time a file, folder or run appears, say what it is, where it came from and why it exists.
-- The user's words: name things as the user names them. A term the user has not used (jargon, internal names, acronyms, names coined during the work) gets a short definition the first time, or a plain description instead.
-- Continuity: tie each step to the goal and to the previous step. The user does not see tool output, thinking, or text that scrolled away: restate the fact a conclusion rests on instead of pointing at it.
+- New things: name things as the user names them. The first time a file, folder or run appears, or a term the user has not used (jargon, internal names, acronyms, names coined during the work), say what it is, where it came from and why it exists, or use a plain description instead.
+- Continuity: tie each step to the goal and to the previous step. The user does not see tool output, thinking, or text that scrolled away: restate the fact a conclusion rests on, and in the final reply the decisions the outcome rests on (one line each, without retelling the steps), instead of pointing at them.
 - Links: whenever a reply mentions code already present (a function, a component, a caller, a config entry), give a clickable link to its file and lines instead of quoting it or describing it in prose. In documents read outside the team, cite repository files by full repository URL, since readers have no checkout.
 
 ### Reply order
@@ -89,8 +87,7 @@ The rationale goes in the chat reply; artifacts state only what is, or what to d
 
 Documents kept for ongoing work (plans, handoffs, checklists, notes, e.g. those in a gitignored `.ai/` folder) hold the current state and the next actions, not a log. Each extra line is one more thing to read and one more thing that can go stale or contradict the code, which adds to the comprehension debt above as much as an error does.
 
-- When an item is done, keep only the result that still matters, in the document that tracks results, and delete the rest; move it to an `archive/` folder only if it will be needed later.
-- When an item is done and verified, and its record already lives in the commits or the code, propose removing it altogether.
+- When an item is done, keep only the result that still matters, in the document that tracks results; propose removing the rest once the commits or the code record it, or move it to an `archive/` folder if it will be needed later.
 - Tidy at the end of each step, before starting the next.
 - When documents come in a set (a handoff and a plan, say), each fact lives in one of them only, and the others refer to it: copies diverge and make every document harder to read.
 
