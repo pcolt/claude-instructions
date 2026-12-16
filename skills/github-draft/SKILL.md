@@ -1,0 +1,21 @@
+---
+name: github-draft
+description: Draft, show and publish GitHub issues, pull request descriptions and issue or PR comments from files. Use when the user asks to write, open, update or republish an issue, a PR description or a comment on either.
+---
+
+# GitHub drafts
+
+1. **Where the draft goes.** Look in the project's `CLAUDE.md`, the project memory and the existing drafts in `.ai/`. If nothing says, ask the user, and offer to record the answer in the project memory.
+2. **Layout.** Use the repository's template when there is one (`.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`); otherwise [`issue-template.md`](issue-template.md) or [`pr-template.md`](pr-template.md) (this folder). Add the project's own layout rules from its instructions or memory.
+3. **Ask the user about the shape of an issue** before drafting it:
+   - Does it carry a proposal, or only report a problem? Without one, the template's proposal sections are dropped.
+   - Should an implementation plan go in the body or in a separate comment?
+   - Should parts that are logically independent, even when they touch the same code, become separate issues, and in what implementation order?
+4. **Drawings:** ASCII (boxes, arrows, ports as `o`) is preferred over Mermaid.
+5. **Show the draft** to the user and publish only after a go-ahead.
+6. **Publish from the file**, one `gh` call per command (see "Sandbox exclusions need plain commands" in the global instructions):
+   - new issue: `gh issue create --repo <owner/repo> --title "<title>" --body-file <file>`
+   - new PR: `gh pr create --repo <owner/repo> --base <base> --title "<title>" --body-file <file>`
+   - comment: `gh issue comment <N> --repo <owner/repo> --body-file <file>` (`gh pr comment` for a PR)
+   - update: `gh issue edit <N> --repo <owner/repo> --body-file <file>` (`gh pr edit` for a PR)
+7. **Later edits.** The user prefers to check in a file what will be published, and may edit it too (for example ticking test-plan items): make every change in the file, then republish from it. Once the user confirms, usually when the PR is merged, the draft files can be removed.
