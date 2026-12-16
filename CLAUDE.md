@@ -70,6 +70,8 @@ When a change is a judgment call not yet discussed, explain it in chat and wait 
 - merge/rebase/cherry-pick conflict resolutions: per file, what each side brings, which is kept, any code added beyond both
 - a new design or new files
 
+Commands that change the user's environment (installs and upgrades, `npm ci`, `pip install`, builds that replace dependencies) and manual app checks are handed to the user: explain the cause, give the exact commands or steps, and wait for the result. Read-only checks, unit and e2e tests, lint and type checks run from here.
+
 Once a change is agreed, code edits go straight into the diff, comments included: the user reviews comments in context. Replies to be posted on GitHub (PR/issue comments) are shown before posting.
 
 ## Editing files
@@ -82,6 +84,7 @@ The rationale goes in the chat reply; artifacts state only what is, or what to d
 
 - Code comments: the one non-obvious "why", usually a single line, describing current behaviour. No history, and no justification by another repo's internals (that rots as the other repo changes).
 - Plans, working notes, drafted comments: the chosen actions only. No rejected alternatives, "not X" asides or scope hedges.
+- Dockerfiles, shell scripts (entrypoints, init scripts) and CI steps: a one-line comment above every step, saying what it does (flags included) and, where useful, why. Their readers are often less familiar with each tool.
 
 ## Working documents stay current
 
