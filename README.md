@@ -8,7 +8,7 @@ It started because I found the replies hard to follow: correct, but long, with t
 >
 > Explaining is also a test of design. Work that can be explained in a few plain sentences has been reduced to what it needs, so it is easier to check, review and change. When the explanation keeps growing, the design is usually more complicated than the problem.
 
-The table below maps each obstacle to that idea onto the rules that address it and when they apply; the concepts are explained after it.
+The approach is human-in-the-loop, with a stricter goal than approving each action: staying able to understand and explain it. The table below maps each obstacle to that idea onto the rules that address it and when they apply; how this approach compares with others, and the concepts, are explained after it.
 
 ## Rules at a glance
 
@@ -21,6 +21,25 @@ The table below maps each obstacle to that idea onto the rules that address it a
 | Documentation drift | • Keep only the current state and the next actions: a done item keeps the result that still matters, and the rest is removed once the commits or the code record it.<br>*e.g. "Step 3 done: settings migrate at startup (commit `abc123`)" replaces three paragraphs on how it was done.*<br>• In a set of documents, each fact lives in one place and the others refer to it.<br>*e.g. the handoff says "open questions: see the plan, section 2" instead of copying them.* | At the end of each step ("Working documents stay current") |
 
 Correctness itself is left to each project's tests, CI and review. The remaining sections of `CLAUDE.md` cover running commands under Claude Code's sandbox, no AI attribution in commits and PRs, and markdown formatting.
+
+## Approaches to working with AI agents
+
+Approaches differ in how much the agent does on its own and where the human's attention goes: before, during or after the work. Roughly from least to most autonomy:
+
+| # | Approach | What the agent does | Where human attention goes | Where these rules apply |
+| --- | --- | --- | --- | --- |
+| 1 | Autocomplete | Suggests the next lines while you type | On every line, as you write it | Not needed: you write the code |
+| 2 | Chat assistant | Answers questions and drafts snippets you paste in | On each snippet | Reporting and reply order |
+| 3 | Human-in-the-loop agent | Reads, edits and runs commands; each action passes through you | During the work | Fully: they are written for it |
+| 4 | Spec-driven | Implements an agreed spec or plan with little supervision | Before: writing and agreeing the spec | In the planning phase ("Before acting", "Explain first, edit after agreement", "Working documents stay current") |
+| 5 | Test-driven | Iterates until the tests you wrote or approved pass | Before and after: on the tests | While writing the tests and reading the results |
+| 6 | Human-on-the-loop | Works alone, often in the background, and delivers a pull request | After: tests, CI and review | At review |
+| 7 | Multi-agent orchestration | Several agents split the work and review each other's output | After: on the combined result | At review |
+| 8 | Vibe coding (Andrej Karpathy, 2025) | Writes code you accept without reading it | On whether it seems to work | At review, if the code is to be kept |
+
+**How they compare.** More autonomy buys speed and parallel work, and costs understanding: the further down the table, the more comprehension debt piles up unless someone pays it back in review. None is right everywhere: throwaway prototypes tolerate 6–8; code you will maintain, or must defend in review, favours 3–5.
+
+**How they mix.** A common combination is a spec up front (4) to settle the design, autonomy for the mechanical parts (6), and human-in-the-loop (3) for the subtle or risky parts. Whichever approach produced the code, a colleague's or your own background session, the review can itself be a human-in-the-loop session: ask the agent to walk through the change, and the reporting rules keep that walk-through followable. That is where these rules meet approaches 6–8.
 
 ## Concepts
 
