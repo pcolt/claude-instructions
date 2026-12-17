@@ -12,6 +12,7 @@ The aim is to stay able to explain the work, not only to get it correct. Why, an
 | --- | --- | --- |
 | [`handoff`](skills/handoff/SKILL.md) | Resume work from a handoff in `.ai/`, or write a new one from the template. | `/handoff`<br>`/handoff today the focus is the settings migration`<br>`/handoff start a new handoff for the review of #42` |
 | [`github-draft`](skills/github-draft/SKILL.md) | Draft issues, PR descriptions and comments in a file, then publish them from it with `gh`. | `/github-draft open an issue: the node loses its template on reload`<br>`/github-draft update the body of PR #42 with the last commit`<br>`/github-draft comment on #42 with the implementation plan` |
+| [`explain`](skills/explain/SKILL.md) | Shape explanations with ASCII drawings, tables and JSON or code examples, comparing before and after, or present and proposed. | `/explain what a configuration_path is`<br>`how does the registry reach the canvas?`<br>`/explain the change in the last commit` |
 
 Details specific to a project, such as where drafts are saved, stay in that project's `CLAUDE.md` or memory: the skills look there first, and ask when nothing says.
 

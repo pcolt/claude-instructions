@@ -11,7 +11,7 @@ description: Draft, show and publish GitHub issues, pull request descriptions an
    - Does it carry a proposal, or only report a problem? Without one, the template's proposal sections are dropped.
    - Should an implementation plan go in the body or in a separate comment?
    - Should parts that are logically independent, even when they touch the same code, become separate issues, and in what implementation order?
-4. **Drawings:** ASCII (boxes, arrows, ports as `o`) is preferred over Mermaid.
+4. **Drawings, tables and examples:** follow the explain skill ([`../explain/SKILL.md`](../explain/SKILL.md)).
 5. **Show the draft** to the user and publish only after a go-ahead.
 6. **Publish from the file**, one `gh` call per command (see "Sandbox exclusions need plain commands" in the global instructions):
    - new issue: `gh issue create --repo <owner/repo> --title "<title>" --body-file <file>`

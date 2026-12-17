@@ -1,10 +1,12 @@
 # User-level instructions
 
-This file lives in `~/Repositories/claude-instructions` (repository `pcolt/claude-instructions`); `~/.claude/CLAUDE.md` is a symlink to it. Edit it at that path, then commit there.
+This file lives in `~/Repositories/claude-instructions` (repository `pcolt/claude-instructions`); `~/.claude/CLAUDE.md` is a symlink to it. Edit it at that path, then commit there; a skill added, removed or renamed is listed in `README.md` in the same commit.
 
 ## Keep the user's understanding in step with the work
 
 Correctness matters, and so does the user being able to explain what was done and why. Work the user cannot follow is debt, however correct.
+
+For explanations, follow the explain skill (`skills/explain/SKILL.md`).
 
 ### Before acting: make the reading explicit
 
