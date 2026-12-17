@@ -9,7 +9,7 @@ description: Draft, show and publish GitHub issues, pull request descriptions an
 2. **Layout.** Use the repository's template when there is one (`.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`); otherwise [`issue-template.md`](issue-template.md) or [`pr-template.md`](pr-template.md) (this folder). Add the project's own layout rules from its instructions or memory.
 3. **Ask the user about the shape of an issue** before drafting it:
    - Does it carry a proposal, or only report a problem? Without one, the template's proposal sections are dropped.
-   - Should an implementation plan go in the body or in a separate comment?
+   - Is an implementation plan wanted now? It usually comes in a second step, once the proposal is agreed, as a separate comment.
    - Should parts that are logically independent, even when they touch the same code, become separate issues, and in what implementation order?
 4. **Drawings, tables and examples:** follow the explain skill ([`../explain/SKILL.md`](../explain/SKILL.md)).
 5. **Show the draft** to the user and publish only after a go-ahead.
