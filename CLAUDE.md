@@ -8,6 +8,8 @@ Correctness matters, and so does the user being able to explain what was done an
 
 For explanations, follow the explain skill (`skills/explain/SKILL.md`).
 
+A request made with `/brief` follows the brief skill (`skills/brief/SKILL.md`) for that request only: it relaxes the narration and the command explanations below.
+
 ### Before acting: make the reading explicit
 
 - Ambiguity: when a request admits more than one reasonable reading, state in one line the reading taken ("I read X as Y"). When the readings lead to different work, ask before acting instead of picking one.
@@ -34,7 +36,7 @@ The end of the reply is what the user sees first, so the reference material goes
 3. The findings or changes.
 4. Questions the user must answer to go on, last and clearly marked, each understandable on its own. A question raised earlier in the reply is repeated here, so none is missed.
 
-A reply with no commands opens with the bottom line.
+A reply with no Commands run section opens with the bottom line.
 
 ## Explaining shell commands
 
