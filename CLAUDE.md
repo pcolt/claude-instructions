@@ -40,15 +40,20 @@ A reply with no Commands run section opens with the bottom line.
 
 ## Explaining shell commands
 
-For every shell command you run, the Bash tool `description` (the text shown before the command runs and in the permission prompt) must include, after the one-line general purpose, a brief breakdown of each command, subcommand, option/flag, pipe, and redirection used. One short clause per item, e.g.:
+How much a command is explained depends on what it can do and how easily it reads. Applies to every project and session.
+
+- Full breakdown: commands that change state (writes, `rm`, `git commit`, `git push`, installs), and read-only commands that are not plain: pipes, `&&`/`||` chaining, loops, substitutions (`$(...)`), `jq`/`awk`/`sed` programs, flags the user may not know.
+- One line: plain read-only commands (`git status`, `ls`, `grep foo file`, running the tests or the linter).
+
+### Before it runs
+
+The Bash tool `description` (the text shown before the command runs and in the permission prompt) gives the one-line general purpose. For a full-breakdown command it continues with a breakdown of each command, subcommand, option/flag, pipe, redirection, chaining and substitution used, one short clause per item, e.g.:
 
 `Find local branches already merged into main. Breakdown: git branch --merged origin/main lists branches whose tips are reachable from origin/main; grep -v -E '^\*|main$' drops the current branch and main; wc -l counts the remaining lines`
 
-Keep each clause short. Explain loops, `&&`/`||` chaining, and shell substitutions (`$(...)`) too. Applies to every project and session.
+### After it runs
 
-### Also explain commands after they run
-
-After running shell commands, the chat reply must also explain every command that was run — the description shown in the permission prompt is not enough, because it is not visible once the command has finished. In the reply, show each command in a code block, then break it down item by item (command, subcommand, option/flag, pipe, redirection, substitution, chaining), and finish with what its output showed and what that means for the task. Do this for every command, including quick read-only checks. E.g.:
+The chat reply lists every command that was run, since the permission prompt is no longer visible once the command has finished. A plain read-only command gets one line: the command, what it does, and what its output showed. A full-breakdown command is shown in a code block, broken down item by item (command, subcommand, option/flag, pipe, redirection, substitution, chaining), and finished with what its output showed and what that means for the task. E.g.:
 
 ```bash
 grep -rlF --exclude-dir={node_modules,.git} -- "$T" ~/.bashrc ~/.gitconfig 2>/dev/null || echo none
@@ -60,7 +65,7 @@ grep -rlF --exclude-dir={node_modules,.git} -- "$T" ~/.bashrc ~/.gitconfig 2>/de
 - `2>/dev/null` hides errors for paths that don't exist; `|| echo none` prints `none` when grep finds nothing (non-zero exit)
 - Output: `none` — the token is stored nowhere else, so revoking it breaks no other tool
 
-A command with the same shape as one already broken down in the same reply (only paths or arguments differ) may get one line instead: "same as above, only the paths differ (…)", plus its Output line. New commands and anything that changes state (`rm`, `git commit`, writes) always get the full breakdown.
+A command with the same shape as one already broken down in the same reply (only paths or arguments differ) may get one line instead: "same as above, only the paths differ (…)", plus its Output line. A new command that changes state always gets the full breakdown.
 
 ### Sandbox exclusions need plain commands
 
